@@ -1,0 +1,19 @@
+{
+  "name": "Drumline",
+  "manufacturer": "ECHOSCAPE",
+  "version": "2.0.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "E7AO",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Drums",
+  "supportsMPE": true,
+  "file32": "VST/drumline-arm32.so",
+  "file64": "VST/drumline-arm64.so",
+  "description": "Drumline: a marching drumline in a box. 24 loops you can play or take apart on the pads, tuned drums, a step sequencer, rolls and ratchets, gated and stadium reverbs, and a different stroke in every corner of an MPCe pad.",
+  "author": "ECHOSCAPE",
+  "url": "https://www.thumpermusic.us/",
+  "license": "MIT"
+}

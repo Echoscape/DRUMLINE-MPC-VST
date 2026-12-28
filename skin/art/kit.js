@@ -1,0 +1,29 @@
+// Vintage cartoon parade poster, matched to the Drumline mascot: cream paper, ink outlines, red, gold and blue.
+const PAPER='#f1e8d6', INK='#1d1a18', RED='#d43d2c', GOLD='#e0a13c', BLUE='#2f6f90', WHITE='#fffaf0', DIM='#e2d5bb', SOFT='#5b5147';
+const DRUM=[RED,GOLD,BLUE,INK], DRUMS=['SNARE','TENORS','BASS','CYMBALS'];
+const F={art:s=>`400 ${s}px Bowlby`,b:s=>`700 ${s}px Tit`,s:s=>`600 ${s}px Tit`};
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function T(c,t,x,y,f,col=INK,al='center'){c.font=f;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(t,x,y)}
+function fit(c,t,x,y,w,s,col,font=F.art,al='center'){while(s>10&&(c.font=font(s),c.measureText(t).width>w))s--;T(c,t,x,y,font(s),col,al)}
+// poster lettering: ink outline and a drop shadow
+function poster(c,t,x,y,s,col,al='center'){c.save();c.font=F.art(s);c.textAlign=al;c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=s*.16;c.strokeText(t,x+s*.05,y+s*.06);c.fillText(t,x+s*.05,y+s*.06);c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);c.restore()}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function paper(c,w,h,seed=3){c.fillStyle=PAPER;c.fillRect(0,0,w,h);const r=rng(seed);for(let i=0;i<w*h/260;i++){c.fillStyle=r()>.5?'rgba(255,255,255,.22)':'rgba(120,90,50,.07)';const s=1+r()*2;c.fillRect(r()*w,r()*h,s,s)}}
+// sunburst rays from a point, very light
+function rays(c,x,y,R,n,col){c.save();c.fillStyle=col;for(let i=0;i<n;i++){const a=i*2*Math.PI/n;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R);c.lineTo(x+Math.cos(a+Math.PI/n)*R,y+Math.sin(a+Math.PI/n)*R);c.fill()}c.restore()}
+function star(c,x,y,R,col){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i&1?R*.42:R;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.fill()}
+function dots(c,x,y,w,h,col,gap=9,r=1.6){c.fillStyle=col;for(let j=0,k=0;j<h;j+=gap*.8,k++)for(let i=(k&1)*gap/2;i<w;i+=gap){c.beginPath();c.arc(x+i,y+j,r*(1-.75*j/h),0,7);c.fill()}}
+// a printed panel with the double line of the logo's frame
+function panel(c,x,y,w,h,fill=WHITE,line=BLUE,rad=18){rr(c,x,y,w,h,rad);c.fillStyle=fill;c.fill();c.lineWidth=4;c.strokeStyle=INK;c.stroke();rr(c,x+7,y+7,w-14,h-14,rad-6);c.lineWidth=2;c.strokeStyle=line;c.stroke()}
+// a chunky button. on: filled with its color and pushed down
+function key(c,x,y,w,h,on,col,rad=16){const d=5;if(!on){rr(c,x+d,y+d,w-d,h-d,rad);c.fillStyle=INK;c.fill();rr(c,x,y,w-d,h-d,rad);c.fillStyle=WHITE;c.fill();c.lineWidth=4;c.strokeStyle=INK;rr(c,x+2,y+2,w-d-4,h-d-4,rad-2);c.stroke();return[x+(w-d)/2,y+(h-d)/2]}
+ rr(c,x+d,y+d,w-d,h-d,rad);c.fillStyle=col;c.fill();c.save();c.clip();dots(c,x+d,y+d,w-d,h-d,'rgba(255,255,255,.22)',10,2.4);c.restore();c.lineWidth=5;c.strokeStyle=INK;rr(c,x+d+2.5,y+d+2.5,w-d-5,h-d-5,rad-2);c.stroke();return[x+d+(w-d)/2,y+d+(h-d)/2]}
+// drum head seen from above, with lugs
+function head(c,x,y,R,rim,skin=WHITE,lugs=8){c.fillStyle=INK;c.beginPath();c.arc(x,y,R,0,7);c.fill();for(let i=0;i<lugs;i++){const a=(i+.5)*2*Math.PI/lugs;c.beginPath();c.arc(x+Math.cos(a)*R*.99,y+Math.sin(a)*R*.99,R*.11,0,7);c.fillStyle=INK;c.fill()}c.fillStyle=rim;c.beginPath();c.arc(x,y,R*.92,0,7);c.fill();c.fillStyle=INK;c.beginPath();c.arc(x,y,R*.80,0,7);c.fill();c.fillStyle=skin;c.beginPath();c.arc(x,y,R*.755,0,7);c.fill()}
+// a slider: ink groove, coloured fill, and a little drum for the handle. mid: a value with a centre
+function track(c,x,y,w,v,col,mid=false,R=21){c.save();c.lineCap='round';c.strokeStyle=INK;c.lineWidth=20;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke();c.strokeStyle='#cfc0a2';c.lineWidth=12;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke();const X=x+w*v,A=mid?x+w/2:x;c.strokeStyle=col==INK?'#6a5c4e':col;c.beginPath();c.moveTo(A,y);c.lineTo(X,y);c.stroke();if(mid){c.fillStyle=INK;c.fillRect(x+w/2-2,y-17,4,34)}c.restore();head(c,X,y,R,col,WHITE,6)}
+function stick(c,x,y,L,a,col='#d99a4e'){c.save();c.translate(x,y);c.rotate(a);c.lineCap='round';c.strokeStyle=INK;c.lineWidth=15;c.beginPath();c.moveTo(0,0);c.lineTo(L,0);c.stroke();c.strokeStyle=col;c.lineWidth=8;c.beginPath();c.moveTo(0,0);c.lineTo(L,0);c.stroke();c.fillStyle=INK;c.beginPath();c.ellipse(L+5,0,13,10,0,0,7);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(L+5,0,9,6,0,0,7);c.fill();c.restore()}
+// side view of a drum: shell, hoops, lugs and tension ropes
+function shell(c,x,y,w,h,col){c.save();c.lineWidth=5;c.strokeStyle=INK;c.lineJoin='round';c.fillStyle=col;c.beginPath();c.moveTo(x-w/2,y-h/2);c.lineTo(x-w/2,y+h/2);c.ellipse(x,y+h/2,w/2,w*.12,0,Math.PI,0,true);c.lineTo(x+w/2,y-h/2);c.closePath();c.fill();c.stroke();const n=Math.max(4,Math.round(w/26));c.lineWidth=4;c.strokeStyle=WHITE;c.beginPath();for(let i=0;i<=n;i++){const u=-1+2*i/n,X=x+u*w*.47,o=Math.sqrt(1-u*u*.88)*w*.12;c.lineTo(X,(i&1?y+h/2-7:y-h/2+9)+o)}c.stroke();c.strokeStyle=INK;c.lineWidth=5;for(const q of[-1,1]){c.beginPath();c.ellipse(x,y+q*h/2,w/2+4,w*.12,0,0,Math.PI,q<0);c.stroke()}c.fillStyle=GOLD;c.beginPath();c.ellipse(x,y-h/2,w/2+5,w*.13+3,0,0,7);c.fill();c.stroke();c.fillStyle=WHITE;c.beginPath();c.ellipse(x,y-h/2,w/2-6,w*.10,0,0,7);c.fill();c.lineWidth=3;c.stroke();c.restore()}
+function cymbal(c,x,y,w){c.save();c.strokeStyle=INK;c.lineWidth=5;c.fillStyle=INK;c.fillRect(x-3,y-8,6,62);for(const d of[14,0]){c.fillStyle=GOLD;c.beginPath();c.ellipse(x,y+d,w/2,w*.10,0,0,7);c.fill();c.stroke()}c.fillStyle='#f3c56b';c.beginPath();c.ellipse(x,y-5,w*.13,w*.075,0,0,7);c.fill();c.stroke();c.restore()}
+function drumIcon(c,i,x,y,s){if(i==0){stick(c,x-46*s,y-46*s,52*s,.62);shell(c,x,y+4*s,104*s,46*s,RED)}else if(i==1){shell(c,x-52*s,y+2*s,46*s,40*s,GOLD);shell(c,x+52*s,y+2*s,46*s,40*s,GOLD);shell(c,x-19*s,y+10*s,56*s,44*s,GOLD);shell(c,x+22*s,y+10*s,56*s,44*s,GOLD)}else if(i==2){head(c,x,y,44*s,BLUE,WHITE,8);star(c,x,y,17*s,BLUE)}else cymbal(c,x,y-12*s,116*s)}
