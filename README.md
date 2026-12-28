@@ -14,21 +14,23 @@ A marching drumline in a box for the Akai MPC standalone (MPC OS), by ECHOSCAPE.
 - **Space**: room, plate, stadium, gated, reverse and tunnel reverbs, a synced delay, slapback and blur.
 - **Pad corners** on MPCs with MPCe pads: a different stroke in each corner of every pad. MPE has to be on for the track.
 
-## Status
-
-2.0.0 is a rebuild from scratch, tested in simulation only. Which corner sends which values is a best guess until it has been tried on an MPC with MPCe pads.
-It replaces 1.0.0, whose source is lost and whose touch screen did not show on an MPC Live III. The cause was never proven.
-Projects made with 1.0.0 open with 2.0.0's own starting sound.
-
 ## Downloads
 
-- [`Drumline-1.0.0-MPC-Gen1-arm32.zip`](releases/Drumline-1.0.0-MPC-Gen1-arm32.zip) — 1.2M
-- [`Drumline-1.0.0-MPC-Gen2-arm64.zip`](releases/Drumline-1.0.0-MPC-Gen2-arm64.zip) — 1.2M
+- [`Drumline-2.0.0-MPC-Gen1-arm32.zip`](releases/Drumline-2.0.0-MPC-Gen1-arm32.zip) — 5.9M
+- [`Drumline-2.0.0-MPC-Gen2-arm64.zip`](releases/Drumline-2.0.0-MPC-Gen2-arm64.zip) — 6.0M
+
+Older: 1.0.0 for [Gen1](releases/Drumline-1.0.0-MPC-Gen1-arm32.zip) and [Gen2](releases/Drumline-1.0.0-MPC-Gen2-arm64.zip).
 
 | Zip | For |
 |---|---|
 | Gen1 | MPC Live / Live II / One / X / Force (32-bit OS) |
 | Gen2 | MPC Live III / One gen2 / XL / Key 37 gen2 (64-bit OS) |
+
+## Coming from 1.0.0
+
+2.0.0 is a rebuild from scratch, so it sounds different, and projects made with 1.0.0 open with 2.0.0's own starting sound. Move your own WAVs out of the old folder before you delete it.
+
+Tried on an MPC Live III. The 32-bit (Gen1) build is tested in simulation only.
 
 ## Build
 
